@@ -245,7 +245,7 @@ def test_json_body_survives_otel_logging_handler() -> None:
 
     from evergreen.trading.chart import emit
 
-    exporter = InMemoryLogRecordExporter()  # type: ignore[no-untyped-call]
+    exporter = InMemoryLogRecordExporter()
     provider = LoggerProvider()
     provider.add_log_record_processor(SimpleLogRecordProcessor(exporter))
     handler = LoggingHandler(logger_provider=provider)
