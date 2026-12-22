@@ -108,7 +108,8 @@ def test_migration_failure_exports_logs_before_startup_exits(
     import logging
     from unittest.mock import AsyncMock
 
-    from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
+    from opentelemetry.sdk._logs import LoggerProvider
     from opentelemetry.sdk._logs.export import BatchLogRecordProcessor, InMemoryLogRecordExporter
 
     from evergreen import main as main_module
@@ -117,7 +118,7 @@ def test_migration_failure_exports_logs_before_startup_exits(
     monkeypatch.setattr(bootstrap_module, "load_dotenv", Mock())
     monkeypatch.setattr(bootstrap_module, "load_spring_config", Mock())
     monkeypatch.setattr(bootstrap_module, "get_settings", Mock(return_value=settings))
-    exporter = InMemoryLogRecordExporter()  # type: ignore[no-untyped-call]
+    exporter = InMemoryLogRecordExporter()
     provider = LoggerProvider(shutdown_on_exit=False)
     provider.add_log_record_processor(
         BatchLogRecordProcessor(exporter, schedule_delay_millis=60000)
